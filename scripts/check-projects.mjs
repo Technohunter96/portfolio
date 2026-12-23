@@ -7,17 +7,47 @@
 import { appendFileSync } from 'node:fs';
 
 // Render free instances sleep and need ~1 minute to wake up.
-const SLOW_TIMEOUT = 120_000;
+const SLOW_TIMEOUT = 180_000;
 const FAST_TIMEOUT = 30_000;
 
-async function get(url, { timeout = FAST_TIMEOUT, retries = 1 } = {}) {
+// While a sleeping service boots (or when a shared GitHub runner IP is rate limited) it answers 429/502/503/504
+// instead of the page. For slow targets those statuses are retried until the deadline instead of failing at once.
+const WAKING = new Set([429, 502, 503, 504]);
+const HEADERS = { 'user-agent': 'portfolio-health-check' };
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function getWhenAwake(url, totalMs) {
+  const deadline = Date.now() + totalMs;
+  let last = 'no response';
+  while (Date.now() < deadline) {
+    try {
+      const res = await fetch(url, {
+        signal: AbortSignal.timeout(Math.min(60_000, deadline - Date.now())),
+        redirect: 'follow',
+        headers: HEADERS,
+      });
+      const text = await res.text();
+      if (!WAKING.has(res.status)) return { res, text };
+      last = `HTTP ${res.status}`;
+      await sleep(Math.min(Number(res.headers.get('retry-after')) * 1000 || 10_000, 30_000));
+    } catch (error) {
+      last = error.name === 'TimeoutError' ? 'timeout' : error.message;
+      await sleep(5_000);
+    }
+  }
+  throw new Error(`${url}: still not answering after ${Math.round(totalMs / 1000)}s (${last})`);
+}
+
+async function get(url, { timeout = FAST_TIMEOUT, retries = 1, wake = false } = {}) {
+  if (wake) return getWhenAwake(url, timeout);
+
   let lastError;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const res = await fetch(url, {
         signal: AbortSignal.timeout(timeout),
         redirect: 'follow',
-        headers: { 'user-agent': 'portfolio-health-check' },
+        headers: HEADERS,
       });
       const text = await res.text();
       return { res, text };
@@ -107,11 +137,11 @@ const projects = [
     name: 'BookStore',
     url: 'https://bookstore-ls6g.onrender.com',
     checks: [
-      ['site wakes up', () => expectPage('https://bookstore-ls6g.onrender.com/', null, { timeout: SLOW_TIMEOUT })],
+      ['site wakes up', () => expectPage('https://bookstore-ls6g.onrender.com/', null, { timeout: SLOW_TIMEOUT, wake: true })],
       [
         'API returns books from MongoDB',
         async () => {
-          const data = await json('https://bookstore-ls6g.onrender.com/api/books', { timeout: SLOW_TIMEOUT });
+          const data = await json('https://bookstore-ls6g.onrender.com/api/books', { timeout: SLOW_TIMEOUT, wake: true });
           assert(data.books?.length > 0, 'API answered but there are no books');
         },
       ],
@@ -153,11 +183,11 @@ const projects = [
     name: 'Support Desk',
     url: 'https://support-desk-multihunter.onrender.com',
     checks: [
-      ['site wakes up', () => expectPage('https://support-desk-multihunter.onrender.com/', null, { timeout: SLOW_TIMEOUT })],
+      ['site wakes up', () => expectPage('https://support-desk-multihunter.onrender.com/', null, { timeout: SLOW_TIMEOUT, wake: true })],
       [
         'API answers (401 JSON = server alive)',
         async () => {
-          const { res, text } = await get('https://support-desk-multihunter.onrender.com/api/users/me', { timeout: SLOW_TIMEOUT });
+          const { res, text } = await get('https://support-desk-multihunter.onrender.com/api/users/me', { timeout: SLOW_TIMEOUT, wake: true });
           assert(res.status === 401, `expected 401, got ${res.status}`);
           JSON.parse(text);
         },
