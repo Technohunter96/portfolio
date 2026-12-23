@@ -13,7 +13,7 @@ const RecentProjects = () => {
       </h1>
 
       <div className='flex flex-wrap items-center justify-center p-4 gap-x-24 gap-y-8 mt-10'>
-        {projects.map(({ id, title, des, img, iconLists, link, url }) => (
+        {projects.map(({ id, title, des, img, iconLists, link, branch, url }) => (
           <div
             key={id}
             className='sm:h-[41rem] h-[32rem] lg:min-h-[32.5rem] flex items-center justify-center sm:w-[570px] w-[80vw]'
@@ -34,6 +34,20 @@ const RecentProjects = () => {
               <h1 className='font-bold lg:text-2xl md:text-xl text-base line-clamp-1'>{title}</h1>
 
               <p className='lg:text-xl lg:font-normal font-light text-sm line-clamp-2'>{des}</p>
+
+              {/* CI status of the repository (green = passing, red = failing), live from GitHub Actions */}
+              <a
+                href={`${link}/actions/workflows/ci.yml`}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='mt-3 inline-block'
+              >
+                <img
+                  src={`${link}/actions/workflows/ci.yml/badge.svg?branch=${branch}`}
+                  alt={`${title} CI status`}
+                  className='h-5'
+                />
+              </a>
 
               <div className='flex items-center justify-between mt-7 mb-3'>
                 <div className='flex items-center'>

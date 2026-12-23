@@ -83,6 +83,7 @@ export const projects = [
       '/prisma.svg',
     ],
     link: 'https://github.com/Technohunter96/devstash',
+    branch: 'master', // default branch, used for the CI status badge
     url: 'https://devstash.eu',
   },
   {
@@ -99,6 +100,7 @@ export const projects = [
       '/prisma.svg',
     ],
     link: 'https://github.com/Technohunter96/ProStore',
+    branch: 'main', // default branch, used for the CI status badge
     url: 'https://pro-store-eight.vercel.app/',
   },
   {
@@ -108,6 +110,7 @@ export const projects = [
     img: '/propertyPulse.svg',
     iconLists: ['/re.svg', '/cloudflare.svg', '/next.svg', '/tail.svg', '/mongo.svg', '/mapbox.svg'],
     link: 'https://github.com/Technohunter96/property-pulse',
+    branch: 'master', // default branch, used for the CI status badge
     url: 'https://property-pulse-teal.vercel.app/',
   },
   {
@@ -117,6 +120,7 @@ export const projects = [
     img: '/book.svg',
     iconLists: ['/re.svg', '/bs.svg', '/mongo.svg', '/redux.svg', '/node-js.svg', '/cloudflare.svg'],
     link: 'https://github.com/Technohunter96/BookStore',
+    branch: 'master', // default branch, used for the CI status badge
     url: 'https://bookstore-ls6g.onrender.com/',
   },
   {
@@ -126,6 +130,7 @@ export const projects = [
     img: '/house.svg',
     iconLists: ['/re.svg', '/mongo.svg', '/cloudflare.svg', '/firebase.svg', '/leaflet.svg'],
     link: 'https://github.com/Technohunter96/house-marketplace',
+    branch: 'main', // default branch, used for the CI status badge
     url: 'https://house-marketplace-lemon-two.vercel.app/',
   },
   {
@@ -135,6 +140,7 @@ export const projects = [
     img: '/p4.svg',
     iconLists: ['/next.svg', '/tail.svg', '/ts.svg', '/three.svg', '/gsap.svg'],
     link: 'https://github.com/Technohunter96/apple_website',
+    branch: 'main', // default branch, used for the CI status badge
     url: 'https://apple-website-lilac-two.vercel.app/',
   },
   {
@@ -144,6 +150,7 @@ export const projects = [
     img: '/support.svg',
     iconLists: ['/re.svg', '/bs.svg', '/mongo.svg', '/redux.svg', '/node-js.svg'],
     link: 'https://github.com/Technohunter96/support-desk-app',
+    branch: 'master', // default branch, used for the CI status badge
     url: 'https://support-desk-multihunter.onrender.com/',
   },
   {
@@ -153,6 +160,7 @@ export const projects = [
     img: '/portfolio.svg',
     iconLists: ['/re.svg', '/next.svg', '/tail.svg', '/three.svg', '/framer.svg', 'sentry.svg'],
     link: 'https://github.com/Technohunter96/portfolio',
+    branch: 'main', // default branch, used for the CI status badge
     url: '/',
   },
 ];
