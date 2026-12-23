@@ -132,23 +132,17 @@ const projects = [
     checks: [
       ['site is up', () => expectPage('https://house-marketplace-lemon-two.vercel.app/')],
       [
-        'Firestore returns listings',
+        'API returns listings from MongoDB',
         async () => {
-          const data = await json(
-            'https://firestore.googleapis.com/v1/projects/house-marketplace-app-b48c9/databases/(default)/documents/listings?pageSize=100'
-          );
-          assert(data.documents?.length > 0, 'Firestore answered but there are no listings');
+          const data = await json('https://house-marketplace-lemon-two.vercel.app/api/listings?limit=50');
+          assert(data.listings?.length > 0, 'API answered but there are no listings');
         },
       ],
       [
-        'listing images load (Firebase Storage)',
+        'listing images load (Cloudflare R2)',
         async () => {
-          const data = await json(
-            'https://firestore.googleapis.com/v1/projects/house-marketplace-app-b48c9/databases/(default)/documents/listings?pageSize=100'
-          );
-          const images = data.documents.flatMap((d) =>
-            (d.fields?.imgUrls?.arrayValue?.values ?? []).map((v) => v.stringValue)
-          );
+          const data = await json('https://house-marketplace-lemon-two.vercel.app/api/listings?limit=50');
+          const images = [...new Set(data.listings.flatMap((l) => l.data.imgUrls))];
           assert(images.length > 0, 'no listing has an image');
           await expectImages(images);
         },
