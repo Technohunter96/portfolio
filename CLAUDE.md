@@ -35,3 +35,11 @@ Hosted on Vercel (`https://github.com/Technohunter96/portfolio`).
 ## CI and dependency updates
 
 [.github/workflows/ci.yml](.github/workflows/ci.yml) runs type check, lint and build on every push and pull request. `next-env.d.ts` is gitignored, so the workflow generates it before `tsc`; a clean clone is the only reliable way to reproduce CI locally. [.github/dependabot.yml](.github/dependabot.yml) opens one grouped pull request per week for compatible (minor/patch) npm and GitHub Actions updates; major versions are skipped on purpose. The same CI + Dependabot setup exists in the other showcased repositories.
+
+## Live project status
+
+Every project card shows a status pill (green / amber / red). [app/api/status/route.ts](app/api/status/route.ts) checks each project's site (`url`) and the latest CI run of its repository (GitHub's Actions badge for `link` + `branch`), and the CDN caches the answer for 10 minutes; `RecentProjects.tsx` fetches it once. A new project in `data/index.ts` needs `url`, `link` (repository URL) and `branch` (its default branch) for the pill to work.
+
+## Working on this repository
+
+`main` is protected: changes go through a pull request, the `check` job of CI must be green, and merges are squash only. Dependabot updates for minor/patch versions merge themselves once CI is green; major versions are never merged automatically ([.github/workflows/dependabot-auto-merge.yml](.github/workflows/dependabot-auto-merge.yml)).
