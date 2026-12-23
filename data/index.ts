@@ -48,7 +48,7 @@ export const gridItems = [
   },
   {
     id: 5,
-    title: 'Full-Stack Streamlit Data Application in Keboola with CRUD Operations',
+    title: 'Rewriting a Streamlit data app from Keboola into a React + Kotlin (Spring) stack with PostgreSQL',
     description: 'The Inside Scoop',
     className: 'md:col-span-3 md:row-span-2',
     imgClassName: 'absolute right-0 bottom-0 md:w-96 w-60',
@@ -69,6 +69,22 @@ export const gridItems = [
 ];
 
 export const projects = [
+  {
+    id: 0,
+    title: 'DevStash',
+    des: 'Live SaaS (devstash.eu): AI-enhanced hub for snippets, prompts, commands, notes and files. Auth, Stripe billing, R2 file storage, OpenAI features.',
+    img: '/devstash.png',
+    iconLists: [
+      '/re.svg',
+      '/typescript.svg',
+      '/next.svg',
+      '/tail.svg',
+      '/postgresql.svg',
+      '/prisma.svg',
+    ],
+    link: 'https://github.com/Technohunter96/devstash',
+    url: 'https://devstash.eu',
+  },
   {
     id: 1,
     title: 'ProStore',
@@ -168,20 +184,20 @@ export const companies = [
   },
   {
     id: 5,
+    name: 'Microsoft',
+    img: '/ms.svg',
+    nameImg: '/streamName.svg',
+  },
+  {
+    id: 6,
     name: 'Sharepoint',
     img: '/sharepoint.svg',
     nameImg: '/hostName.svg',
   },
   {
-    id: 6,
+    id: 7,
     name: 'Power Automate',
     img: '/pa.svg',
-    nameImg: '/streamName.svg',
-  },
-  {
-    id: 7,
-    name: 'Microsoft',
-    img: '/ms.svg',
     nameImg: '/streamName.svg',
   },
   {
@@ -203,34 +219,73 @@ export const companies = [
     nameImg: '/streamName.svg',
   },
   {
-    id: 10,
+    id: 11,
     name: 'Snowflake',
     img: '/snowflake.svg',
+    nameImg: '/streamName.svg',
+  },
+  {
+    id: 12,
+    name: 'PostgreSQL',
+    img: '/postgresql.svg',
+    nameImg: '/streamName.svg',
+  },
+  {
+    id: 13,
+    name: 'Kotlin',
+    img: '/kotlin.svg',
+    nameImg: '/streamName.svg',
+  },
+  {
+    id: 14,
+    name: 'Spring Boot',
+    img: '/springboot.svg',
+    nameImg: '/streamName.svg',
+  },
+  {
+    id: 15,
+    name: 'GitHub Actions',
+    img: '/githubactions.svg',
+    nameImg: '/streamName.svg',
+  },
+  {
+    id: 16,
+    name: 'CI/CD',
+    img: '/git.svg',
+    nameImg: '/streamName.svg',
+  },
+  {
+    id: 17,
+    name: 'Linux',
+    img: '/linux.svg',
     nameImg: '/streamName.svg',
   },
 ];
 
 export const workExperience = [
   {
-    id: 1,
-    title: 'Junior Front-end Developer',
-    desc: 'Developed dynamic UI components using React and Tailwind CSS. Focused on responsive design, user experience, and performance optimization.',
-    className: 'md:col-span-2',
-    thumbnail: '/exp4.svg',
+    id: 4,
+    title: 'Software & Data Engineer',
+    period: '2025 – Present',
+    desc: 'Building full-stack, AI-enabled applications and data pipelines: Streamlit apps in Keboola on Snowflake, now rewritten into React + Kotlin (Spring) with PostgreSQL. Automating builds, tests and deployments with GitHub Actions CI/CD.',
+    className: 'md:col-span-1 lg:col-span-2',
+    thumbnail: '/exp3.svg',
   },
   {
     id: 2,
     title: 'SharePoint Developer',
+    period: '2024 – 2025',
     desc: 'Designed and implemented intranet applications using Nintex Forms & Flows, Plumsail Forms, and Power Automate. Managed data integrations with SQL and PowerShell for seamless workflows.',
-    className: 'md:col-span-2',
+    className: 'md:col-span-1',
     thumbnail: '/exp2.svg',
   },
   {
-    id: 4,
-    title: 'Data Engineer',
-    desc: 'Developing data-driven applications in Streamlit integrated with Keboola. Managing data pipelines, transformations, and automations across Snowflake environment.',
-    className: 'md:col-span-2',
-    thumbnail: '/exp3.svg',
+    id: 1,
+    title: 'Junior Front-end Developer',
+    period: '2023 – 2024',
+    desc: 'Developed dynamic UI components using React and Tailwind CSS. Focused on responsive design, user experience, and performance optimization.',
+    className: 'md:col-span-1',
+    thumbnail: '/exp4.svg',
   },
 ];
 

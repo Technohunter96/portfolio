@@ -1,0 +1,29 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+- `npm run dev` — dev server on http://localhost:3000
+- `npm run build` / `npm run start` — production build / serve
+- `npm run lint` — `next lint` (ESLint 8, `next/core-web-vitals` + `next/typescript`; `no-explicit-any`, `no-unused-vars` are turned off)
+
+There is no test suite. `next.config.mjs` sets `typescript.ignoreBuildErrors: true`, so `next build` will **not** catch type errors — run `npx tsc --noEmit` to check types.
+
+## Architecture
+
+Single-page personal portfolio: Next.js 14 (App Router), React 18, Tailwind CSS 3, Framer Motion, Three.js (`@react-three/fiber`, `three-globe`). Path alias `@/*` maps to the repo root.
+
+- [app/page.tsx](app/page.tsx) composes the page from top to bottom: `FloatingNav` → `Hero` → `Grid` (bento "about") → `RecentProjects` → `Stack` → `Experince` (sic, filename is misspelled) → `Approach` → `Footer`. Section anchors (`#about`, `#projects`, `#experience`, `#contact`) are wired to `navItems`.
+- [app/layout.tsx](app/layout.tsx) sets the dark-by-default `next-themes` provider and injects Google Analytics.
+- **All page content lives in [data/index.ts](data/index.ts)** (`navItems`, `gridItems`, `projects`, `companies` = tech stack, `workExperience`, `socialMedia`). Components in `components/` only render these arrays, so copy/content changes almost always happen there, not in JSX. `Stack.tsx` renders `companies`; `RecentProjects.tsx` renders `projects` in array order (first = most prominent).
+- [components/ui/](components/ui/) holds the Aceternity-style visual primitives (Spotlight, BentoGrid, Pin, MovingBorder, Globe, CanvasRevealEffect, …); feature components in `components/` compose them.
+- `lib/utils.ts` exports the `cn` (clsx + tailwind-merge) helper.
+
+## Assets
+
+Everything referenced from `data/index.ts` is a file in `public/` addressed by absolute path (e.g. `/postgresql.svg`). Tech-stack icons are plain SVGs; they are rendered via `<img>`, so SVGs must use hard-coded colors (`currentColor` will render black). Project card images are screenshots (`/prostore.svg`, `/devstash.png`, …) shown on top of `/bg.png`.
+
+## Deployment
+
+Hosted on Vercel (`https://github.com/Technohunter96/portfolio`). There is no CI workflow in the repo.
