@@ -1,0 +1,24 @@
+name: Project health check
+
+# Daily check that every project in the portfolio is up and still shows its data.
+# When a check fails the run fails, and GitHub emails the person who last edited this schedule.
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # every day, 06:00 UTC
+  workflow_dispatch: # manual run from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check all projects
+        run: node scripts/check-projects.mjs

@@ -26,4 +26,8 @@ Everything referenced from `data/index.ts` is a file in `public/` addressed by a
 
 ## Deployment
 
-Hosted on Vercel (`https://github.com/Technohunter96/portfolio`). There is no CI workflow in the repo.
+Hosted on Vercel (`https://github.com/Technohunter96/portfolio`).
+
+## Project health check
+
+`node scripts/check-projects.mjs` checks every showcased project (HTTP status, expected content, API data, images) and exits 1 on any failure. [.github/workflows/project-health.yml](.github/workflows/project-health.yml) runs it daily and on demand; a failed run makes GitHub email the owner. When adding a project to `data/index.ts`, add its checks to the `projects` array in the script too. Render free instances need up to ~1 minute to wake, hence the long timeouts.
