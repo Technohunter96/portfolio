@@ -104,9 +104,9 @@ export const projects = [
   {
     id: 2,
     title: 'Property Pulse',
-    des: 'Next.js app for listing and searching rental properties.',
+    des: 'Next.js app for listing and searching rental properties. Images are stored in Cloudflare R2.',
     img: '/propertyPulse.svg',
-    iconLists: ['/re.svg', '/cloud.svg', '/next.svg', '/tail.svg', '/mongo.svg', '/mapbox.svg'],
+    iconLists: ['/re.svg', '/cloudflare.svg', '/next.svg', '/tail.svg', '/mongo.svg', '/mapbox.svg'],
     link: 'https://github.com/Technohunter96/property-pulse',
     url: 'https://property-pulse-teal.vercel.app/',
   },

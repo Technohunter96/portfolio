@@ -123,11 +123,13 @@ const projects = [
         },
       ],
       [
-        'property images load (Cloudinary)',
+        'property images load (Cloudflare R2)',
         async () => {
           const data = await json('https://property-pulse-teal.vercel.app/api/properties?pageSize=50');
           const images = data.properties.map((p) => p.images?.[0]).filter(Boolean);
           assert(images.length > 0, 'no property has an image');
+          const notR2 = images.filter((url) => !new URL(url).hostname.endsWith('.r2.dev'));
+          assert(notR2.length === 0, `${notR2.length} image(s) are not on Cloudflare R2, e.g. ${notR2[0]}`);
           await expectImages(images);
         },
       ],
