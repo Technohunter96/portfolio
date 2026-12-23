@@ -31,3 +31,7 @@ Hosted on Vercel (`https://github.com/Technohunter96/portfolio`).
 ## Project health check
 
 `node scripts/check-projects.mjs` checks every showcased project (HTTP status, expected content, API data, images) and exits 1 on any failure. [.github/workflows/project-health.yml](.github/workflows/project-health.yml) runs it daily and on demand; a failed run makes GitHub email the owner. When adding a project to `data/index.ts`, add its checks to the `projects` array in the script too. Render free instances need up to ~1 minute to wake, hence the long timeouts.
+
+## CI and dependency updates
+
+[.github/workflows/ci.yml](.github/workflows/ci.yml) runs type check, lint and build on every push and pull request. `next-env.d.ts` is gitignored, so the workflow generates it before `tsc`; a clean clone is the only reliable way to reproduce CI locally. [.github/dependabot.yml](.github/dependabot.yml) opens one grouped pull request per week for compatible (minor/patch) npm and GitHub Actions updates; major versions are skipped on purpose. The same CI + Dependabot setup exists in the other showcased repositories.
