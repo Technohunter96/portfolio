@@ -22,7 +22,7 @@
     "react-lottie": "^1.2.10",
     "tailwind-merge": "^2.6.2",
     "tailwindcss-animate": "^1.0.7",
-    "three": "^0.187.0",
+    "three": "^0.188.0",
     "three-globe": "^2.45.7"
   },
   "devDependencies": {
